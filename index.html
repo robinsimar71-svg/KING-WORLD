@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KING WORLD</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#080d1c;
+  color:white;
+  text-align:center;
+}
+header{
+  padding:25px 10px;
+  background:#111b35;
+  border-bottom:2px solid gold;
+}
+h1{color:gold;font-size:34px}
+h2{color:#ffd966}
+main{padding:20px;max-width:650px;margin:auto}
+.card{
+  background:#172442;
+  padding:22px;
+  border-radius:15px;
+  margin:18px 0;
+}
+button{
+  background:gold;
+  color:#111;
+  border:0;
+  padding:13px 24px;
+  border-radius:9px;
+  font-weight:bold;
+  margin:8px;
+  font-size:16px;
+}
+button:disabled{opacity:.5}
+.result{color:#8df5b0;font-size:18px}
+footer{padding:25px;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>👑 KING WORLD</h1>
+<p>YOUR VOTE, YOUR POWER!</p>
+</header>
+
+<main>
+<h2>🌍 Welcome to KING WORLD</h2>
+<p>Vote for your favourite worldwide!</p>
+
+<div class="card">
+<h2>🔥 Who is the best Anime character?</h2>
+<button onclick="vote('Gojo')">Gojo</button>
+<button onclick="vote('Sasuke')">Sasuke</button>
+<p class="result" id="result">Cast your vote!</p>
+</div>
+
+<div class="card">
+<h2>🏆 Popular Categories</h2>
+<p>Anime • Movies • Sports • Actors</p>
+</div>
+
+</main>
+
+<footer>
+<p>© 2026 KING WORLD</p>
+<p>Vote • Compare • Choose</p>
+</footer>
+
+<script>
+function vote(name){
+ let old=localStorage.getItem("kingworld_vote");
+ if(old){
+   document.getElementById("result").innerText=
+   "You have already voted for "+old;
+   return;
+ }
+ localStorage.setItem("kingworld_vote",name);
+ document.getElementById("result").innerText=
+ "Your vote: "+name+" 👑";
+}
+</script>
+</body>
+</html>
